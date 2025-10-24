@@ -45,3 +45,5 @@ app.include_router(weather_router)
 @app.get("/")
 def read_root():
     return {"message": "MES Copilot API is running"}
+
+unused_var = 10

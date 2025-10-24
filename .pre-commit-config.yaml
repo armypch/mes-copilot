@@ -1,0 +1,18 @@
+#!/bin/sh
+# pre-commit hook to run black and flake8
+
+# Format code with black
+black .
+BLACK_STATUS=$?
+
+# Lint code with flake8
+flake8 .
+FLAKE8_STATUS=$?
+
+# If either fails, prevent commit
+if [ $BLACK_STATUS -ne 0 ] || [ $FLAKE8_STATUS -ne 0 ]; then
+  echo "\npre-commit: black or flake8 failed. Commit aborted."
+  exit 1
+fi
+
+exit 0
